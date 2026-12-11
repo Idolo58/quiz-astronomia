@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quale delle Tre? - Quiz #20</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --text-muted: #606f7b;
+            --primary-color: #1a568c;
+            --border-color: #dce3e9;
+            --btn-bg: #eef4f8;
+            --btn-hover: #d0e1f0;
+            --correct-bg: #e8f5e9;
+            --correct-border: #4caf50;
+            --correct-text: #1b5e20;
+            --wrong-bg: #ffebee;
+            --wrong-border: #f44336;
+            --wrong-text: #b71c1c;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            padding: 20px; 
+            max-width: 650px; 
+            margin: auto; 
+            box-sizing: border-box;
+        }
+
+        h1 { 
+            text-align: center; 
+            color: var(--primary-color); 
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .card { 
+            background-color: var(--card-bg); 
+            padding: 18px; 
+            border-radius: 10px; 
+            margin-bottom: 18px; 
+            border: 1px solid var(--border-color); 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .q-title { 
+            font-weight: bold; 
+            margin-bottom: 14px; 
+            color: var(--primary-color); 
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        button.opt-btn { 
+            display: block; 
+            width: 100%; 
+            margin: 8px 0; 
+            padding: 12px 14px; 
+            background-color: var(--btn-bg); 
+            color: var(--text-color); 
+            border: 1px solid var(--border-color); 
+            border-radius: 6px; 
+            text-align: left; 
+            font-size: 14px; 
+            cursor: pointer; 
+            transition: background-color 0.2s, border-color 0.2s;
+            font-weight: 500;
+        }
+
+        button.opt-btn:hover:not(:disabled) { 
+            background-color: var(--btn-hover); 
+            border-color: #b0c4de;
+        }
+
+        /* Stile per i pulsanti disabilitati dopo la risposta */
+        button.opt-btn:disabled {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        .feedback { 
+            margin-top: 12px; 
+            display: none; 
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .feedback.correct { 
+            color: var(--correct-text); 
+            background-color: var(--correct-bg);
+            border: 1px solid var(--correct-border);
+        }
+
+        .feedback.wrong { 
+            color: var(--wrong-text); 
+            background-color: var(--wrong-bg);
+            border: 1px solid var(--wrong-border);
+        }
+
+        .quiz-actions {
+            text-align: center;
+            margin: 30px 0 20px 0;
+        }
+
+        #submit-btn {
+            background-color: #2e7d32;
+            color: #ffffff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        #submit-btn:hover {
+            background-color: #1b5e20;
+        }
+
+        .restart-btn {
+            margin-top: 15px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .restart-btn:hover {
+            background-color: #123c62;
+        }
+
+        .result-box {
+            display: none;
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 2px dashed var(--primary-color);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .result-box.visible {
+            display: block;
+        }
+
+        .result-score {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .result-emoji {
+            font-size: 3.8em;
+            margin: 10px 0;
+            line-height: 1;
+        }
+
+        .result-message {
+            font-size: 1.05em;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<h1>✨ Quale delle Tre? - Quiz #20 ✨</h1>
+<div class="subtitle">Esplora le meraviglie del Cosmo con 7 avvincenti quesiti: Via Lattea, pianeti e curiosità dallo spazio!</div>
+
+<div id="quiz"></div>
+
+<div class="quiz-actions">
+    <button id="submit-btn" onclick="concludiTest()">Verifica Punteggio Finale</button>
+</div>
+
+<div id="result-box" class="result-box">
+    <div id="result-score" class="result-score"></div>
+    <div id="result-emoji" class="result-emoji"></div>
+    <div id="result-message" class="result-message"></div>
+    <button class="restart-btn" onclick="location.reload()">🔄 Ricomincia il Quiz</button>
+</div>
+
+<footer>
+    Realizzato con l'I.A. su domande e risposte elaborate da dr. Idolo Tedesco (idolo1958 Instagram). San Giorgio del Sannio
+</footer>
+
+<script>
+const domande = [
+    {
+        "q": "1. Cosa c'è al centro della Via Lattea?",
+        "opts": [
+            "A) Una stella gigante rossa in esplosione",
+            "B) Un buco nero supermassiccio (Sagittarius A*)",
+            "C) Una grande nube di ghiaccio e gas"
+        ],
+        "ans": 1,
+        "exp": "<strong>Spiegazione:</strong> Al centro della Via Lattea, a circa 26.700 anni luce da noi, c'è Sagittarius A*, un buco nero supermassiccio di circa 4,3 milioni di masse solari. Lo si è scoperto seguendo per oltre vent'anni le orbite delle stelle vicine, come S2, che lo circonda in 16 anni: per questi studi Reinhard Genzel e Andrea Ghez hanno ricevuto il Nobel per la Fisica 2020. La prima immagine della sua «ombra» è stata diffusa nel 2022 dall'Event Horizon Telescope."
+    },
+    {
+        "q": "2. Qual è il pianeta più caldo del Sistema Solare?",
+        "opts": [
+            "A) Mercurio",
+            "B) Venere",
+            "C) Marte"
+        ],
+        "ans": 1,
+        "exp": "<strong>Spiegazione:</strong> Nonostante Mercurio sia più vicino al Sole, Venere è il pianeta più caldo, con circa 465 °C in superficie, di giorno e di notte. L'atmosfera, formata al 96% da anidride carbonica e con una pressione 92 volte quella terrestre, intrappola il calore con un potentissimo effetto serra. Mercurio, privo di atmosfera, di giorno arriva a circa 430 °C ma di notte scende a −180 °C."
+    },
+    {
+        "q": "3. Secondo gli esperimenti di laboratorio e i modelli teorici, cosa potrebbe «piovere» nelle profondità di Urano e Nettuno?",
+        "opts": [
+            "A) Diamanti",
+            "B) Vetro fuso",
+            "C) Acido solforico"
+        ],
+        "ans": 0,
+        "exp": "<strong>Spiegazione:</strong> È un'ipotesi, non un'osservazione diretta: negli esperimenti di laboratorio (2017 e 2022) alle pressioni e alle temperature dei giganti ghiacciati il metano si scinde e il carbonio può cristallizzare in minuscoli diamanti, che affonderebbero verso il nucleo. Il «vetro fuso» è invece ipotizzato su un pianeta di un'altra stella (HD 189733 b), mentre le nubi di acido solforico sono di Venere."
+    },
+    {
+        "q": "4. Che odore ricordano gli astronauti sulla tuta e sul casco dopo una passeggiata spaziale?",
+        "opts": [
+            "A) Zolfo e uova marce",
+            "B) Nessun odore",
+            "C) Bistecca bruciata, metallo caldo e fumi di saldatura"
+        ],
+        "ans": 2,
+        "exp": "<strong>Spiegazione:</strong> Lo hanno raccontato diversi astronauti, fra cui Don Pettit della NASA: rientrati nel modulo, le tute hanno un odore di «bistecca alla griglia» e di metallo. Nel vuoto non c'è nulla da annusare: è l'odore dei materiali portati dentro. La causa non è del tutto chiara; fra le ipotesi, la reazione dell'ossigeno atomico con i materiali e la presenza di molecole organiche come gli idrocarburi policiclici aromatici. La NASA ha persino fatto ricreare in laboratorio questo profumo (l'«Eau de Space») per l'addestramento."
+    },
+    {
+        "q": "5. Quanto dura un anno su Mercurio?",
+        "opts": [
+            "A) Circa 88 giorni terrestri",
+            "B) Circa 365 giorni",
+            "C) Circa 12 anni terrestri"
+        ],
+        "ans": 0,
+        "exp": "<strong>Spiegazione:</strong> Essendo il pianeta più vicino al Sole, Mercurio ha l'orbita più breve e veloce (circa 47 km/s): completa una rivoluzione in 87,97 giorni terrestri. Il suo giorno solare, da un'alba all'altra, dura invece 176 giorni terrestri, cioè due anni mercuriani. I 12 anni dell'ultima risposta sono l'anno di Giove."
+    },
+    {
+        "q": "6. Cos'è la Grande Macchia Rossa di Giove?",
+        "opts": [
+            "A) Un vulcano attivo",
+            "B) Una gigantesca tempesta antica",
+            "C) Un cratere da impatto"
+        ],
+        "ans": 1,
+        "exp": "<strong>Spiegazione:</strong> È un enorme anticiclone (una tempesta di alta pressione) più largo della Terra, con venti fino a circa 430 km/h ai bordi. È osservata con continuità da circa 190 anni (dal 1830) e forse già da Cassini nel 1665, anche se gli studi più recenti suggeriscono che la macchia attuale sia nata nell'Ottocento. Si sta restringendo: alla fine dell'Ottocento era larga circa 40.000 km, oggi circa la metà."
+    },
+    {
+        "q": "7. Cosa succederebbe, idealmente, se mettessi Saturno in un'enorme vasca d'acqua?",
+        "opts": [
+            "A) Affonderebbe subito",
+            "B) Galleggerebbe",
+            "C) Esploderebbe"
+        ],
+        "ans": 1,
+        "exp": "<strong>Spiegazione:</strong> Saturno è fatto soprattutto di idrogeno ed elio e ha una densità media di circa 0,69 g/cm³, inferiore a quella dell'acqua (1 g/cm³): è l'unico pianeta del Sistema Solare con questa proprietà. È però un confronto puramente ideale: Saturno è una sfera di gas, di diametro più di nove volte quello della Terra, e nessuna vasca potrebbe contenerlo."
+    }
+];
+
+const userSelections = new Array(domande.length).fill(null);
+const container = document.getElementById("quiz");
+
+domande.forEach((d, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+        
+    let html = `<div class="q-title">${d.q}</div>`;
+    d.opts.forEach((opt, optIdx) => {
+        html += `<button class="opt-btn" id="btn-${i}-${optIdx}" onclick="check(${i}, ${optIdx})">${opt}</button>`;
+    });
+    html += `<div id="fb-${i}" class="feedback"></div>`;
+        
+    card.innerHTML = html;
+    container.appendChild(card);
+});
+
+function check(qIdx, optIdx) {
+    // Se è già stata data una risposta per questa domanda, non fare nulla
+    if (userSelections[qIdx] !== null) return;
+    
+    // Salva la prima e unica risposta scelta dell'utente
+    userSelections[qIdx] = optIdx;
+    
+    const fb = document.getElementById(`fb-${qIdx}`);
+    const data = domande[qIdx];
+    
+    fb.style.display = "block";
+    
+    // Disabilita tutti i pulsanti della domanda corrente ed evidenzia la scelta
+    data.opts.forEach((_, idx) => {
+        const btn = document.getElementById(`btn-${qIdx}-${idx}`);
+        btn.disabled = true; // Blocco definitivo del pulsante
+        
+        if (idx === optIdx) {
+            btn.style.borderColor = (optIdx === data.ans) ? '#4caf50' : '#f44336';
+            btn.style.backgroundColor = (optIdx === data.ans) ? '#e8f5e9' : '#ffebee';
+        } else if (idx === data.ans) {
+            // Evidenzia in verde la risposta corretta se l'utente ha sbagliato
+            btn.style.borderColor = '#4caf50';
+            btn.style.backgroundColor = '#e8f5e9';
+        } else {
+            btn.style.borderColor = 'var(--border-color)';
+            btn.style.backgroundColor = 'var(--btn-bg)';
+        }
+    });
+
+    if (optIdx === data.ans) {
+        fb.className = "feedback correct";
+        fb.innerHTML = `✓ <strong>Esatto!</strong> ${data.exp}`;
+    } else {
+        fb.className = "feedback wrong";
+        fb.innerHTML = `✗ <strong>Errato.</strong> La risposta corretta era la <strong>${data.opts[data.ans]}</strong>.<br>${data.exp}`;
+    }
+}
+
+function concludiTest() {
+    let score = 0;
+    domande.forEach((d, i) => {
+        if (userSelections[i] === d.ans) {
+            score++;
+        }
+    });
+
+    const resultBox = document.getElementById('result-box');
+    const resultScore = document.getElementById('result-score');
+    const resultEmoji = document.getElementById('result-emoji');
+    const resultMessage = document.getElementById('result-message');
+
+    const senza = userSelections.filter(x => x === null).length;
+    resultScore.innerText = `Punteggio Finale: ${score} su ${domande.length}` + (senza ? ` (${senza} ${senza === 1 ? 'domanda senza risposta' : 'domande senza risposta'})` : '');
+
+    if (score <= 2) {
+        resultEmoji.innerText = "😢";
+        resultMessage.innerText = "Peccato! Rileggi le spiegazioni per ciascun quesito e riprova il test per migliorare!";
+    } else if (score <= 4) {
+        resultEmoji.innerText = "🙂";
+        resultMessage.innerText = "Buon tentativo! Hai una discreta conoscenza di base, puoi fare ancora meglio!";
+    } else if (score <= 6) {
+        resultEmoji.innerText = "😊";
+        resultMessage.innerText = "Molto bene! Dimostri un'ottima preparazione sulle curiosità dell'Astronomia!";
+    } else {
+        resultEmoji.innerText = "🤩";
+        resultMessage.innerText = "Eccellente! Punteggio pieno, sei un vero esperto dello Spazio!";
+    }
+
+    resultBox.classList.add('visible');
+    resultBox.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
